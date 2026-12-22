@@ -6,6 +6,7 @@ lockfile = true
 [tools]
 go = "latest"
 hk = "latest"
+hugo-extended = "latest"
 node = "latest"
 pipx = "latest"
 pkl = "latest"
@@ -16,12 +17,6 @@ shfmt = "latest"
 usage = "latest"
 yamlfmt = "latest"
 yamllint = "latest"
-
-# 2026-04-10
-# Locking Hugo version to 0.152 — versions 0.153+ have two known bugs:
-#   1. webp encoding OOM crash: https://github.com/gohugoio/hugo/issues/14282
-#   2. warpc/Dart Sass WASM panic: "call with ID 0 not found" (unreported as of 2026-04-10)
-hugo-extended = "0.152"
 
 [hooks]
 postinstall = { task = "bootstrap" }
