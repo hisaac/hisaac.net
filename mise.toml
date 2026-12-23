@@ -22,7 +22,7 @@ yamllint = "latest"
 postinstall = { task = "bootstrap" }
 
 [tasks.bootstrap]
-run = "hugo mod tidy"
+run = ["hugo mod tidy", "hk install"]
 
 [tasks.build]
 run = "hugo --config hugo.yml --gc"

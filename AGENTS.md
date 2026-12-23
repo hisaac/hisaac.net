@@ -17,7 +17,7 @@ mise run build      # Build the site (outputs to public/)
 mise run rebuild    # Clean then build
 mise run check      # Run all linters (alias: chk, lint)
 mise run fix        # Run all linters in fix mode (alias: format, fmt)
-mise run bootstrap  # Run hugo mod tidy (also runs automatically post-install)
+mise run bootstrap  # Tidy Hugo modules and install hk hooks (also runs post-install)
 mise run upg        # Upgrade all tools and Hugo modules
 ```
 
