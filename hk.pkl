@@ -12,8 +12,10 @@ steps {
 	["pkl"] = Builtins.pkl
 	["shellcheck"] = Builtins.shellcheck
 	["shfmt"] = Builtins.shfmt
-	["yamlfmt"] = Builtins.yamlfmt
-	["yamllint"] = Builtins.yamllint
+	["ryl-format"] = Builtins.ryl_format
+	["ryl"] = (Builtins.ryl) {
+		depends = List("ryl-format")
+	}
 
 	// Generic linters
 	["fix-smart-quotes"] = Builtins.fix_smart_quotes

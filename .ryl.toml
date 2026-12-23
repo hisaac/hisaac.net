@@ -1,0 +1,67 @@
+indent-width = 2
+line-length = 256
+
+[files]
+yaml = [
+    "*.yaml",
+    "*.yml",
+]
+
+[lint.rules]
+anchors = "enable"
+braces = "enable"
+brackets = "enable"
+colons = "enable"
+commas = "enable"
+document-end = "disable"
+empty-lines = "enable"
+empty-values = "disable"
+float-values = "disable"
+hyphens = "enable"
+indentation = "enable"
+key-duplicates = "enable"
+key-ordering = "disable"
+new-line-at-end-of-file = "enable"
+new-lines = "enable"
+octal-values = "disable"
+quoted-strings = "disable"
+trailing-spaces = "enable"
+
+[lint.rules.comments]
+level = "warning"
+
+[lint.rules.comments-indentation]
+level = "warning"
+
+[lint.rules.document-start]
+level = "warning"
+
+[lint.rules.line-length]
+allow-non-breakable-inline-mappings = true
+allow-non-breakable-words = true
+max = 256
+
+[lint.rules.truthy]
+# Allow keys like GitHub Actions "on" while checking values.
+check-keys = false
+level = "warning"
+
+[format]
+brace-spacing = false
+comment-spacing = 2
+comment-starting-space = "preserve"
+dash-on-own-line = false
+document-end = "preserve"
+document-start = "add"
+indent-sequences = true
+keep-quotes = true
+line-ending = "native"
+mapping-expand = "never"
+mapping-style = "preserve"
+max-blank-lines = 1
+preview = false
+property-order = "anchor-first"
+prose-wrap = "always"
+quote-style = "double"
+sequence-expand = "never"
+sequence-style = "preserve"

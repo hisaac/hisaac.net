@@ -4,6 +4,7 @@ experimental = true
 lockfile = true
 
 [tools]
+"github:owenlamont/ryl" = "latest"
 go = "latest"
 hk = "latest"
 hugo-extended = "latest"
@@ -15,8 +16,6 @@ python = "latest"
 shellcheck = "latest"
 shfmt = "latest"
 usage = "latest"
-yamlfmt = "latest"
-yamllint = "latest"
 
 [hooks]
 postinstall = { task = "bootstrap" }

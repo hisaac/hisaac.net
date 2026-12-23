@@ -23,7 +23,7 @@ mise run upg        # Upgrade all tools and Hugo modules
 
 There are no tests — this is a static site.
 
-Linting is handled by [hk](https://github.com/jdx/hk), configured in `hk.pkl`. It runs golangci-lint, shellcheck, shfmt, yamlfmt, yamllint, and several generic fixers (smart quotes, line endings, trailing whitespace). It runs automatically as a pre-commit hook.
+Linting is handled by [hk](https://github.com/jdx/hk), configured in `hk.pkl`. It runs golangci-lint, shellcheck, shfmt, and several generic fixers (smart quotes, line endings, trailing whitespace). It uses ryl for YAML formatting and linting, configured in `.ryl.toml`. These checks run automatically as a pre-commit hook.
 
 ## Hugo upgrades
 
