@@ -12,11 +12,6 @@ function main {
 		update_mise
 	fi
 	install_mise_plugins
-
-	# Keep the build in the shell where mise was located or installed.
-	if [[ "${2:-}" == ci ]]; then
-		mise run build
-	fi
 }
 
 function install_mise {
