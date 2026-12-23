@@ -1,9 +1,7 @@
-<hr>
-<small>
-	<p>
-		Have a comment, question, or suggestion? Feel free to <a href="mailto:{{ .Site.Params.author.email }}?subject='{{ default $.Site.Title $.Page.Title }}'">send me an email</a>.
-	</p>
-	<p>
-		&copy; 2008–∞, Isaac Halvorson | Made with <a href="https://gohugo.io">Hugo</a>
-	</p>
-</small>
+<nav aria-label="Elsewhere">
+	{{ range site.Menus.footer }}<a href="{{ .URL }}">{{ .Name }}</a>{{ end }}
+	<a href="mailto:{{ site.Params.author.email }}">Email</a>
+	<a href="https://github.com/hisaac" rel="me">GitHub</a>
+	<a href="https://mastodon.social/@hisaac" rel="me">Mastodon</a>
+</nav>
+<span>© 2008–∞ {{ site.Params.author.name }}</span>

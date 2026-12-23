@@ -1,3 +1,2 @@
-<a href="{{ relURL .Site.Home.RelPermalink }}" class="title"><h1>{{ .Site.Title }}</h1></a>
-<nav>{{- partial "nav.html" . -}}</nav>
-<hr>
+<a class="brand" href="{{ site.Home.RelPermalink }}">hisaac<span>.</span>net</a>
+<nav aria-label="Main">{{ partial "nav.html" . }}</nav>

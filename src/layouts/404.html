@@ -1,6 +1,7 @@
-{{ define "title" }}404{{ end }}
+{{ define "title" }}Page not found · {{ site.Title }}{{ end }}
 
 {{ define "main" }}
 <h1>404</h1>
-<h2>ʕノ•ᴥ•ʔノ ︵ ┻━┻</h2>
+<p aria-hidden="true">ʕノ•ᴥ•ʔノ ︵ ┻━┻</p>
+<p>Page not found. <a href="{{ site.Home.RelPermalink }}">Back to the archive</a></p>
 {{ end }}

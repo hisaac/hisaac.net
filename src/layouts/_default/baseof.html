@@ -1,40 +1,29 @@
 <!DOCTYPE html>
 <html lang="en-US">
-
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>{{ .Site.Title }}</title>
-
-	<link rel="shortcut icon" href='{{ absURL "favicon.ico" }}' />
-	<link type="text/plain" rel="author" href='{{ absURL ".well-known/humans.txt" }}' />
-
-	{{ $reset := resources.Get "reset.css" }}
-	<link rel="stylesheet" href="{{ $reset.RelPermalink }}">
-
-	{{ $style := resources.Get "styles.css" }}
-	<link rel="stylesheet" href="{{ $style.RelPermalink }}">
-
-	{{ $syntax := resources.Get "syntax.css" }}
-	<link rel="stylesheet" href="{{ $syntax.RelPermalink }}">
-
-	{{ with .OutputFormats.Get "rss" -}}
-	{{ printf `<link rel="%s" type="%s" href="%s" title="%s" />` .Rel .MediaType.Type .Permalink $.Site.Title | safeHTML }}
-	{{ end -}}
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="color-scheme" content="light dark">
+	<title>{{ block "title" . }}{{ if not .IsHome }}{{ .Title }} · {{ end }}{{ site.Title }}{{ end }}</title>
+	<link rel="icon" href="{{ relURL site.Params.favicon }}">
+	<link rel="author" href="{{ relURL ".well-known/humans.txt" }}">
+	{{ $styles := slice (resources.Get "reset.css") (resources.Get "styles.css") }}
+	{{ $bundle := "site.css" }}
+	{{ if and .IsPage (strings.Contains .Content "class=\"highlight\"") }}
+		{{ $styles = $styles | append (resources.Get "syntax.css") }}
+		{{ $bundle = "site-code.css" }}
+	{{ end }}
+	{{ with $styles | resources.Concat $bundle | minify | fingerprint }}
+	<link rel="stylesheet" href="{{ .RelPermalink }}">
+	{{ end }}
+	{{ with .OutputFormats.Get "rss" }}
+	<link rel="alternate" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ $.Site.Title }}">
+	{{ end }}
 </head>
-
 <body>
-	<header>
-		{{- partial "header.html" . -}}
-	</header>
-
-	<main id="main-content">
-		{{- block "main" . }}{{- end }}
-	</main>
-
-	<footer>
-		{{- partial "footer.html" . -}}
-	</footer>
+	<a class="skip" href="#main-content">Skip to content</a>
+	<header>{{ partial "header.html" . }}</header>
+	<main id="main-content" tabindex="-1">{{ block "main" . }}{{ end }}</main>
+	<footer>{{ partial "footer.html" . }}</footer>
 </body>
-
 </html>

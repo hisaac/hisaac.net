@@ -1,6 +1,6 @@
 ---
 title: "Artifacts"
-menu: "main"
+menu: "footer"
 ---
 
 # Artifacts

@@ -53,7 +53,6 @@ src/content/
   blog/         # Blog posts, organized by year/slug/index.md
   about/
   canon/
-  projects/
   CenterMouse/  # macOS app page
   more.md
   artifacts.md
@@ -68,9 +67,9 @@ The site is itself a Hugo module (`module hisaac.net` in `go.mod`). It imports o
 ### Image processing
 
 The custom render hook at `src/layouts/_default/_markup/render-image.html` intercepts all Markdown images and:
-- Serves original GIFs and converts other images to WebP and JPEG
-- Generates a base64-encoded placeholder (3px wide) from the first frame for lazy loading
-- Wraps everything in a `<figure>` / `<picture>` element
+- Serves GIFs unchanged and generates responsive WebP sources for other images, with the original as a fallback.
+- Uses smaller sizes for images in music posts and the About portrait.
+- Wraps each image in a `<figure>` with a link to the original and an optional caption.
 
 This means images in posts **must be page resources** (i.e., placed in the post's `assets/` directory), not external URLs. The hook silently does nothing for images that aren't page resources.
 

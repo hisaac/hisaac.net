@@ -5,17 +5,6 @@ menu: "main"
 
 # More
 
-## Table of Contents
-
-- [Living Documents](#living-documents)
-<!-- - [Experiments](#experiments) -->
-<!-- - [Site Archive](#site-archive) -->
-- [Blogroll](#blogroll)
-
-## Living Documents
-
-Living documents have been migrated to my [digital garden](/wiki/), which I prune and maintain using [Craft](https://www.craft.do).
-
 <!-- ## Experiments
 
 `Experiments coming soon` -->
