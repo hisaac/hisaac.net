@@ -12,14 +12,18 @@ function main {
 		update_mise
 	fi
 	install_mise_plugins
+
+	# Keep the build in the shell where mise was located or installed.
+	if [[ "${2:-}" == ci ]]; then
+		mise run build
+	fi
 }
 
 function install_mise {
 	info "Installing mise"
 	curl https://mise.run | sh
-	local -r mise_path="${HOME}/.local/bin/mise"
-	"${mise_path}" trust --yes
-	eval "$("${mise_path}" activate -C "${project_root}" bash --shims)"
+	export PATH="${HOME}/.local/bin:${PATH}"
+	mise trust --yes "${project_root}"
 }
 
 function update_mise {
