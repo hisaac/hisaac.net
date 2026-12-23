@@ -4,7 +4,7 @@ experimental = true
 lockfile = true
 
 [tools]
-"github:owenlamont/ryl" = "latest"
+"aqua:owenlamont/ryl" = "latest"
 go = "latest"
 hk = "latest"
 hugo-extended = "latest"
