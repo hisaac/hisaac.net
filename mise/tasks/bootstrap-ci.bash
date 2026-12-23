@@ -16,24 +16,14 @@ function main {
 
 function install_mise {
 	info "Installing mise"
-	if [[ "$(uname -s)" == "Darwin" ]]; then
-		brew install mise
-		local -r mise_path="$(brew --prefix mise)"
-	else
-		curl https://mise.run | sh
-		local -r mise_path="${HOME}/.local/bin/mise"
-	fi
-	"${mise_path}" trust --yes
-	eval "$("${mise_path}" activate -C "${project_root}" bash --shims)"
+	curl https://mise.run | sh
+	export PATH="${HOME}/.local/bin:${PATH}"
+	mise trust --yes "${project_root}"
 }
 
 function update_mise {
 	info "Updating mise"
-	if [[ "$(uname -s)" == "Darwin" ]]; then
-		brew upgrade mise
-	else
-		mise self-update --yes || true # Ignore errors if mise is already up-to-date
-	fi
+	mise self-update --yes || true # Ignore errors if mise is already up-to-date
 }
 
 function install_mise_plugins {

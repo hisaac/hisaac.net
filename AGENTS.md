@@ -1,6 +1,6 @@
-# CLAUDE.md
+# AGENTS.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+This file provides guidance to coding agents when working with code in this repository.
 
 ## What this is
 
@@ -17,20 +17,17 @@ mise run build      # Build the site (outputs to public/)
 mise run rebuild    # Clean then build
 mise run check      # Run all linters (alias: chk, lint)
 mise run fix        # Run all linters in fix mode (alias: format, fmt)
-mise run bootstrap  # Run hugo mod tidy (also runs automatically post-install)
+mise run bootstrap  # Tidy Hugo modules and install hk hooks (also runs post-install)
 mise run upg        # Upgrade all tools and Hugo modules
 ```
 
 There are no tests — this is a static site.
 
-Linting is handled by [hk](https://github.com/jdx/hk), configured in `hk.pkl`. It runs golangci-lint, shellcheck, shfmt, yamlfmt, yamllint, and several generic fixers (smart quotes, line endings, trailing whitespace). It runs automatically as a pre-commit hook.
+Linting is handled by [hk](https://github.com/jdx/hk), configured in `hk.pkl`. It runs golangci-lint, shellcheck, shfmt, and several generic fixers (smart quotes, line endings, trailing whitespace). It uses ryl for YAML formatting and linting, configured in `.ryl.toml`. These checks run automatically as a pre-commit hook.
 
-## Hugo version lock
+## Hugo upgrades
 
-**Hugo is pinned to `0.152` in `mise.toml`.** Do not upgrade it without testing carefully. Versions 0.153+ have two bugs that break this site's build:
-
-1. WebP image encoding OOM crash — [gohugoio/hugo#14282](https://github.com/gohugoio/hugo/issues/14282)
-2. Dart Sass WASM panic — `panic: call with ID 0 not found` in `warpc.go`, triggered by `hugo-admonitions` SCSS compilation (unreported as of 2026-04-10)
+Mise tracks the latest Hugo Extended release and records the resolved version in `mise.lock`. When upgrading Hugo, run `mise exec -- hugo --config hugo.yml --ignoreCache` to exercise WebP encoding and check the generated admonition styles. Earlier versions hit [a WebP memory issue](https://github.com/gohugoio/hugo/issues/14282) and a Dart Sass WASM panic.
 
 ## Site architecture
 
@@ -66,13 +63,13 @@ Blog posts live at `src/content/blog/YYYY/slug/index.md`. Images for a post go i
 
 ### Hugo module
 
-The site is itself a Hugo module (`module hisaac.net` in `go.mod`). It imports one external module: `github.com/KKKZOZ/hugo-admonitions`, which provides GitHub-style alert blockquotes (`> [!tip]`, `> [!note]`, etc.) with SCSS styling.
+The site is itself a Hugo module (`module hisaac.net` in `go.mod`). It imports one external module: `github.com/KKKZOZ/hugo-admonitions`, which provides GitHub-style alert blockquotes (`> [!tip]`, `> [!note]`, etc.) with precompiled CSS. The default configuration requires no Dart Sass installation.
 
 ### Image processing
 
 The custom render hook at `src/layouts/_default/_markup/render-image.html` intercepts all Markdown images and:
-- Converts them to WebP and JPEG using Hugo's image processing pipeline
-- Generates a tiny base64-encoded JPEG placeholder (3px wide) for lazy loading
+- Serves original GIFs and converts other images to WebP and JPEG
+- Generates a base64-encoded placeholder (3px wide) from the first frame for lazy loading
 - Wraps everything in a `<figure>` / `<picture>` element
 
 This means images in posts **must be page resources** (i.e., placed in the post's `assets/` directory), not external URLs. The hook silently does nothing for images that aren't page resources.
