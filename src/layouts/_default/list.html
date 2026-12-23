@@ -1,32 +1,14 @@
 {{ define "main" }}
-<content>
-	{{ if .Data.Singular }}
-	<h3 style="margin-bottom:0">Filtering for "{{ .Title }}"</h3>
-	{{ end }}
-	<ul class="blog-posts">
-		{{ range .Pages }}
-		<li>
-			<span>
-				<i>
-					<time datetime='{{ .Date.Format "2006-01-02" }}' pubdate>
-						{{ .Date.Format (default "2006-01-02" .Site.Params.dateFormat) }}
-					</time>
-				</i>
-			</span>
-			{{ if .Params.link }}
-				<a href="{{ .Params.link }}" target="_blank">{{ .Title }} ↪</a>
-			{{ else }}
-				<a href="{{ .RelPermalink }}">{{ .Title }}</a>
-			{{ end }}
-		</li>
-		{{ end }}
-	</ul>
-	{{ if not .Data.Singular }}
-		<div>
-			{{ range .Site.Taxonomies.tags }}
-				<a class="blog-tags" href="{{ .Page.RelPermalink }}">#{{ lower .Page.Title }}</a>
-			{{ end }}
-		</div>
-	{{ end }}
-</content>
+<h1>{{ .Title }}</h1>
+{{ if eq .Kind "term" }}
+	<div class="archive-heading">
+		<h2>Writing</h2>
+		<a href="{{ relURL "tags/" }}">All topics</a>
+	</div>
+	{{ partial "archive.html" .Pages }}
+{{ else if .IsSection }}
+	{{ partial "archive.html" .RegularPages }}
+{{ else }}
+	{{ partial "topics.html" . }}
+{{ end }}
 {{ end }}

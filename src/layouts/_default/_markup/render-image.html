@@ -1,47 +1,37 @@
-{{- /*
-	This wraps normal Markdown images in a `figure` element and `picture` element,
-	with `source` elements for both WebP and JPEG formats, and a `data:image/jpeg;base64` placeholder image.
-	It also includes a `figcaption` element for the image's caption.
-
-	References used:
-	- https://www.brycewray.com/posts/2022/06/responsive-optimized-images-hugo/
-	- https://discourse.gohugo.io/t/blurhash-compact-representations-of-image-placeholders/41292/4
-*/ -}}
-
-{{- $src := .Destination -}}
-{{- $alt := .Text -}}
+{{- $alt := .PlainText -}}
 {{- $caption := .Title -}}
+{{- $portrait := eq .Destination .Page.Params.portrait -}}
+{{- $music := in (.Page.Params.tags | default slice) "music" -}}
+{{- with .Page.Resources.GetMatch .Destination -}}
+	{{- $image := . -}}
+	{{- $sizes := "(max-width: 48rem) 90vw, 44rem" -}}
+	{{- $widths := slice 480 800 1440 -}}
+	{{- if $portrait -}}
+		{{- $sizes = "12rem" -}}
+		{{- $widths = slice 200 400 -}}
+	{{- else if $music -}}
+		{{- $sizes = "(max-width: 24rem) 90vw, 21rem" -}}
+		{{- $widths = slice 360 720 -}}
+	{{- end -}}
 
-{{ with .Page.Resources.GetMatch $src }}
-
-	{{- $imageResource := . -}}
-	{{- $imageIsGif := hasSuffix $imageResource.RelPermalink ".gif" -}}
-
-	{{- /* Resized image to use as a placeholder until the full size image loads */ -}}
-	{{- $placeholderImage := $imageResource.Resize "3x q15 firstFrameOnly" -}}
-	{{- $placeholderImageBase64 := $placeholderImage.Content | base64Encode -}}
-
-	<figure>
-		<a href="{{ $imageResource.RelPermalink }}" target="_blank" rel="noopener noreferrer">
-			<picture>
-				{{- if $imageIsGif -}}
-					<source type="image/gif" srcset="{{ $imageResource.RelPermalink }}" />
-				{{- else -}}
-					{{- $webpImage := $imageResource.Process (print "resize " $imageResource.Width "x webp box") -}}
-					{{- $jpegImage := $imageResource.Process (print "resize " $imageResource.Width "x jpeg box") -}}
-					<source type="image/webp" srcset="{{ $webpImage.RelPermalink }}" />
-					<source type="image/jpeg" srcset="{{ $jpegImage.RelPermalink }}" />
+	<figure{{ if $portrait }} class="portrait"{{ else if $music }} class="artwork"{{ end }}>
+		<a href="{{ .RelPermalink }}">
+			{{- if eq .MediaType.SubType "gif" -}}
+				<img src="{{ .RelPermalink }}" alt="{{ $alt }}" loading="lazy" width="{{ .Width }}" height="{{ .Height }}">
+			{{- else -}}
+				{{- $sources := slice -}}
+				{{- range $widths -}}
+					{{- $width := math.Min . $image.Width | int -}}
+					{{- $variant := $image.Resize (printf "%dx webp" $width) -}}
+					{{- $sources = $sources | append (printf "%s %dw" $variant.RelPermalink $width) -}}
+					{{- if eq $width $image.Width }}{{ break }}{{ end -}}
 				{{- end -}}
-				<img
-					src="data:image/jpeg;base64,{{ $placeholderImageBase64 }}"
-					alt="{{ $alt }}"
-					title="{{ $caption }}"
-					loading="lazy"
-					width="{{ $imageResource.Width }}"
-					height="{{ $imageResource.Height }}"
-				/>
-			</picture>
+				<picture>
+					<source type="image/webp" sizes="{{ $sizes }}" srcset="{{ delimit $sources ", " }}">
+					<img src="{{ .RelPermalink }}" alt="{{ $alt }}" width="{{ .Width }}" height="{{ .Height }}"{{ if not $portrait }} loading="lazy"{{ end }}>
+				</picture>
+			{{- end -}}
 		</a>
-		{{- with $caption -}}<figcaption>{{ $caption | $.Page.RenderString }}</figcaption>{{- end -}}
+		{{- with $caption }}<figcaption>{{ . | $.Page.RenderString }}</figcaption>{{ end -}}
 	</figure>
 {{- end -}}

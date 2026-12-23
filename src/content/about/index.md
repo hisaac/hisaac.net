@@ -2,49 +2,37 @@
 title: "About"
 menu: "main"
 weight: 2
+portrait: assets/headshot.jpg
 ---
 
 ![A picture of Isaac's face](assets/headshot.jpg)
 
 # Hi there, I'm Isaac Halvorson 👋
 
-Thanks for checking out my website. It's good to have you here.
-
-## About Me
-
-I grew up in a tiny town in North Dakota, and now reside in [Minneapolis, MN](https://en.wikipedia.org/wiki/Minneapolis), where I do software development for a living.
+I'm a software developer in [Minneapolis, MN](https://en.wikipedia.org/wiki/Minneapolis). I grew up in a tiny town in North Dakota. It's good to have you here.
 
 In my free time, I [listen to as much music as possible](https://www.last.fm/user/hisaac), [tinker with code](https://github.com/hisaac), read science fiction books, and spend time with my wife and son.
 
-### Work
+## Work
 
-I currently work as a Staff Software Engineer at [Tandem Diabetes Care](https://www.tandemdiabetes.com), an insulin pump manufacturer. My professional work focuses primarily on developer experience and infrastructure automation, historically in the Apple platforms space, but recently broadening to include other realms.
+I currently work as a Mobile Dev Ops Engineer at [Adobe](https://www.adobe.com/). My professional work focuses primarily on developer experience and infrastructure automation, historically in the Apple platforms space, but also broadening to include other realms.
 
 I've spent most of my professional life working with technology. Before software development, I was an IT support technician and manager, software quality assurance technician, audio producer, and audio engineer.
 
 If you'd like to know more, you can check out my [résumé](/resume).
 
-### Education
+## Education
 
 In 2011, I graduated from the [Institute of Production and Recording](https://www.ipr.edu) with an AAS degree in Audio Production and Recording.
 
 In 2017, I graduated from [Prime Digital Academy](https://www.primeacademy.io), fulfilling a childhood dream of becoming a software developer.
 
-### Elsewhere
+## Elsewhere
 
-Here are all the places you can find me elsewhere:
-
-- Mastodon: [@hisaac@mastodon.social](https://mastodon.social/@hisaac)
-- [GitHub](http://github.com/hisaac)
-- [Stack Exchange](http://stackexchange.com/users/5023139/hisaac)
-- [Bandcamp](https://bandcamp.com/hisaac)
-- [last.fm](http://www.last.fm/user/hisaac)
-- [Apple Music](https://music.apple.com/profile/hisaac)
-- [Letterboxd](https://letterboxd.com/hisaac/)
-- [Trakt.tv](https://trakt.tv/users/hisaac)
-- [Goodreads](https://www.goodreads.com/user/show/32098770-isaac)
-- [Linkedin](https://www.linkedin.com/in/isaachalvorson)
-- [Twitter](http://twitter.com/hisaac) (I don't really use this anymore, please see the Mastodon link above instead)
+- **Social** — [Mastodon](https://mastodon.social/@hisaac) · [Twitter](http://twitter.com/hisaac) (mostly inactive)
+- **Work & code** — [GitHub](https://github.com/hisaac) · [Stack Exchange](https://stackexchange.com/users/5023139/hisaac) · [LinkedIn](https://www.linkedin.com/in/isaachalvorson)
+- **Music** — [Bandcamp](https://bandcamp.com/hisaac) · [Last.fm](https://www.last.fm/user/hisaac) · [Apple Music](https://music.apple.com/profile/hisaac)
+- **Film, TV & books** — [Letterboxd](https://letterboxd.com/hisaac/) · [Trakt](https://trakt.tv/users/hisaac) · [Goodreads](https://www.goodreads.com/user/show/32098770-isaac)
 
 ## About This Blog
 

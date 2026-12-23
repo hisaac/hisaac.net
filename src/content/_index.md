@@ -3,6 +3,6 @@ title: "Home"
 layout: "home"
 ---
 
-## 👋 Hi there, I'm Isaac Halvorson. Welcome to my website.
+# Hi, I'm Isaac Halvorson. 👋
 
-Below, you'll find things that I've written. If you'd like to learn more about me or this site, please visit my [About page](/about).
+I'm a software developer in Minneapolis. I write about [code](/tags/programming/), the [music I'm listening to](/tags/music/), and [life in between](/tags/personal/).
