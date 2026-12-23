@@ -4,6 +4,7 @@ experimental = true
 lockfile = true
 
 [tools]
+"github:owenlamont/ryl" = "latest"
 go = "latest"
 hk = "latest"
 hugo-extended = "latest"
@@ -15,14 +16,12 @@ python = "latest"
 shellcheck = "latest"
 shfmt = "latest"
 usage = "latest"
-yamlfmt = "latest"
-yamllint = "latest"
 
 [hooks]
 postinstall = { task = "bootstrap" }
 
 [tasks.bootstrap]
-run = "hugo mod tidy"
+run = ["hugo mod tidy", "hk install"]
 
 [tasks.build]
 run = "hugo --config hugo.yml --gc"

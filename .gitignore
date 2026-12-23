@@ -14,5 +14,5 @@ node_modules/
 # legacy
 src~jekyll/
 
-# claude
-.claude/settings.local.json
+# mise
+.mise/
